@@ -7,27 +7,11 @@
 
 /* Page titles ------------------------------------------------------------ */
 
-/* Closer together than the kit's sections: the header belongs to its page. */
-.main:has(> .kk-head),
-.settings-content:has(> .kk-head) {
+/* Closer together than the kit's sections: the header belongs to its page.
+   (The title with its picture and the title size come from the kit's shell.) */
+.main:has(> .page-head),
+.settings-content:has(> .page-head) {
   gap: var(--sp-6);
-}
-.page-title {
-  letter-spacing: -0.02em;
-}
-
-/* The title with the picture of its side-menu entry. */
-.kk-title {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font-size: 1.625rem;
-}
-.kk-title .icon {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--brand);
 }
 
 /* The project's header: its platform's picture in a tile, and the name. */

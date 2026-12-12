@@ -1,12 +1,11 @@
 {% extends "kit/layout.html" %}
 {% import "kit/macros.html" as m %}
-{% import "partials/kk.html" as kk %}
 
 {% block content %}
 {%- if is_new %}
-{% call kk::head("bell", tr("alerts.new_rule"), project.name.as_str(), back_href.as_str(), tr("alerts.tab")) %}{% endcall %}
+{% call m::page_header(tr("alerts.new_rule"), project.name.as_str(), back_href.as_str(), tr("alerts.tab"), "bell") %}{% endcall %}
 {%- else %}
-{% call kk::head("bell", form.name.as_str(), project.name.as_str(), back_href.as_str(), tr("alerts.tab")) %}
+{% call m::page_header(form.name.as_str(), project.name.as_str(), back_href.as_str(), tr("alerts.tab"), "bell") %}
   <form method="post" action="{{ delete_action }}" data-confirm="{{ tr1("alerts.delete_q", "name", form.name) }}" data-confirm-message="{{ tr("alerts.delete_msg") }}" data-confirm-label="{{ tr("common.delete") }}">
     {{ m::button(tr("common.delete"), "danger", "trash", "submit", "sm") }}
   </form>
