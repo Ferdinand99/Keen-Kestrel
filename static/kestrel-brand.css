@@ -1,14 +1,18 @@
 /* Keen Kestrel's brand colour on every page, the kit's included: added after
    vole-kit's style.css and shell.css (see src/shell.rs). The kestrel's amber
    (#ff9f0a, the colour of the logo) is 1.9:1 on white, too light for links,
-   text and a button with white text, so the light theme uses a deep amber and
-   the dark theme the logo's own colour; both pass 4.5:1 on the page and on the
-   tinted fill of the current entry. Text on a fill of the brand colour is
-   --on-inverse. */
+   text and a tint's text, so the light theme uses a deep amber (#9e5100) and
+   the dark theme the logo's own colour. Contrast (WCAG 2.x), light: --brand
+   on the page 5.3:1, on a card 5.8:1, on its own 12 % tint 4.9:1 over the
+   page and 5.3:1 over a card; --brand-text (the current menu entry, tab and
+   chip) 5.3:1 or more; the white tick on --brand 5.8:1. Dark: --brand on the
+   page 9.6:1, on a card 8.8:1, on its 16 % tint 6.6:1 or more; --brand-text
+   7.6:1 or more; the dark tick on --brand 9.6:1. Text on a fill of the brand
+   colour is --on-inverse. */
 :root {
-  --brand: light-dark(#b05c00, #ff9f0a);
-  --brand-fill: light-dark(rgba(255, 159, 10, 0.16), rgba(255, 159, 10, 0.16));
-  --brand-ring: light-dark(rgba(176, 92, 0, 0.26), rgba(255, 159, 10, 0.36));
+  --brand: light-dark(#9e5100, #ff9f0a);
+  --brand-fill: light-dark(rgba(255, 159, 10, 0.12), rgba(255, 159, 10, 0.16));
+  --brand-ring: light-dark(rgba(158, 81, 0, 0.26), rgba(255, 159, 10, 0.36));
   --brand-text: light-dark(#8f5200, #ffb340);
 }
 

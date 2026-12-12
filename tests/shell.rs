@@ -160,8 +160,10 @@ async fn stylesheets_carry_the_kestrels_amber() {
     assert_eq!(style.status, StatusCode::OK);
     // The kit's sheet first, then the brand tokens and Kestrel's page parts.
     assert!(style.body.contains("--brand: light-dark(#6656e8"));
-    assert!(style.body.contains("--brand: light-dark(#b05c00, #ff9f0a)"));
+    assert!(style.body.contains("--brand: light-dark(#9e5100, #ff9f0a)"));
     assert!(style.body.contains(".kk-title"));
+    // The third chart series is not the brand's own orange.
+    assert!(style.body.contains("--chart: var(--pal-indigo)"));
     let shell = get("/static/shell.css").await;
     assert_eq!(shell.status, StatusCode::OK);
     assert!(shell.body.contains("--brand-text: light-dark(#8f5200"));

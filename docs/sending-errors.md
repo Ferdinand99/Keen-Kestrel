@@ -15,7 +15,7 @@ https://0123456789abcdef0123456789abcdef@kestrel.example.com/1
 ```
 
 The part before the `@` is the project's public key, the number at the end its id. A DSN can only send events, so
-it is fine in an app. Set the public URL under **Settings → General** (or `KK_PUBLIC_URL` on the server, for example
+it is fine in an app. Set the public URL under **Manage → General** (or `KK_PUBLIC_URL` on the server, for example
 `https://kestrel.example.com`) so DSNs and the links in alerts use the address your apps and people reach; without
 it, Kestrel uses the address of each request.
 If ingest should be reachable from the internet while the web interface stays on your LAN or VPN, give it a port
@@ -175,7 +175,7 @@ Alerts go to **notification channels**, which belong to the whole instance: Slac
 Google Chat, Mattermost, Telegram, Signal, ntfy, Pushover, Gotify, email, PagerDuty, Opsgenie, webhooks and about
 25 more.
 
-1. **Settings → Notifications → Add channel** (admins): pick the service, fill in its form, choose the
+1. **Manage → Notifications → Add channel** (admins): pick the service, fill in its form, choose the
    language its messages are written in, and press **Send test** to check it arrives. Saved secrets (tokens,
    webhook URLs, passwords) are never shown again.
 2. In a project, open the **Alerts** tab and add a rule:

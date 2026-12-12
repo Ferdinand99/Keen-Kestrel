@@ -138,9 +138,10 @@
 }
 
 /* Overview: two lists side by side next to the side menu leave each little
-   room, so a row keeps its title and the event count. */
-.grid-2 .list-row .sparkline,
-.grid-2 .list-row .list-value.hide-sm {
+   room, so a row keeps its title and the event count (the issues page shows
+   the rest). Only the project overview, which marks its grid. */
+.kk-overview .list-row .sparkline,
+.kk-overview .list-row .list-value.hide-sm {
   display: none;
 }
 
@@ -160,4 +161,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The brand is orange now, like the kit's third chart series (dark: the very
+   same colour), so that series takes a colour of its own. */
+.series-3 {
+  --chart: var(--pal-indigo);
+  --status: var(--pal-indigo);
 }

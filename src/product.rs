@@ -131,7 +131,7 @@ pub static KIT: KitConfig = KitConfig {
         home_url: "https://hedgerow.tools/Keen-Kestrel/",
     },
     // Set on the General page; `KK_PUBLIC_URL` stores it at start-up.
-    public_url_setting: Some("Settings → General"),
+    public_url_setting: Some("Manage → General"),
     webhook: Wording {
         subject: "issue",
         duration: "duration",
