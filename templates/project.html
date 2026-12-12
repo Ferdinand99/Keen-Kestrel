@@ -76,7 +76,7 @@
   <div class="chart-axis" aria-hidden="true"><span>{{ tr("overview.days_ago") }}</span><span>{{ tr("common.today") }}</span></div>
 </section>
 
-<div class="grid-2">
+<div class="grid-2 kk-overview">
   <section class="section" aria-labelledby="latest-title">
     {% call m::section_head(tr("overview.latest"), tr("overview.latest_sub"), "latest-title") %}
       {{ m::link_button(&self.issues_href, tr("overview.all_issues"), "plain", "", "sm") }}

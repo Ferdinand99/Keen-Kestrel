@@ -1,0 +1,171 @@
+/* Keen Kestrel's own touches on the family design system (style.css is the
+   kit's). The brand tokens (--brand and friends) are the kestrel's amber on
+   every page, the kit's included (static/kestrel-brand.css). This file is
+   added to style.css by src/shell.rs, so every page has it. The pages follow
+   the layout of the Hedgerow web vault: a title with its picture, bars of
+   controls in a card, and each list with its heading in one card. */
+
+/* Page titles ------------------------------------------------------------ */
+
+/* Closer together than the kit's sections: the header belongs to its page. */
+.main:has(> .kk-head),
+.settings-content:has(> .kk-head) {
+  gap: var(--sp-6);
+}
+.page-title {
+  letter-spacing: -0.02em;
+}
+
+/* The title with the picture of its side-menu entry. */
+.kk-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: 1.625rem;
+}
+.kk-title .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--brand);
+}
+
+/* The project's header: its platform's picture in a tile, and the name. */
+.kk-project {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+  flex: 1 1 18rem;
+}
+.kk-project .page-head-text {
+  flex: 1 1 auto;
+}
+.kk-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-fill);
+  color: var(--brand);
+}
+.kk-tile .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* The tabs of a project: the current one in the brand colour. */
+.tab[aria-current="page"],
+.tab[aria-selected="true"] {
+  color: var(--brand-text);
+}
+.tab[aria-current="page"]::after,
+.tab[aria-selected="true"]::after {
+  background: var(--brand);
+}
+
+/* Bars of controls --------------------------------------------------------- */
+
+/* The search and filters above a list, in a card. */
+.kk-bar {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+@media (max-width: 720px) {
+  .kk-bar {
+    padding: var(--sp-3);
+  }
+}
+
+/* A heading and its list in one card -------------------------------------- */
+
+/* A section whose heading sits right above a list or a table: the heading
+   becomes the head of the card, with the list's border below it. */
+.section-head:has(+ .list),
+.section-head:has(+ .card-flush) {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  /* The section's gap would open a seam under the head. */
+  margin-bottom: calc(var(--sp-3) * -1);
+  position: relative;
+  z-index: 1;
+}
+.section-head:has(+ .list) + .list,
+.section-head:has(+ .card-flush) + .card-flush {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-top-color: var(--line);
+}
+.section-head:has(+ .list) .section-title,
+.section-head:has(+ .card-flush) .section-title {
+  font-size: 0.9375rem;
+}
+.section-head:has(+ .list) .section-sub,
+.section-head:has(+ .card-flush) .section-sub {
+  margin-top: 1px;
+}
+
+/* Tables and lists: rows light up under the pointer. */
+.table th {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-flush .table tbody tr:hover {
+    background: var(--hover);
+  }
+}
+
+/* The status chips: the chosen one in the brand colour. */
+.chip[aria-pressed="true"],
+.chip[aria-current="page"],
+.chip[aria-current="true"],
+.chip:has(> input:checked) {
+  background: var(--brand-fill);
+  box-shadow: none;
+  color: var(--brand-text);
+  font-weight: 600;
+}
+
+/* Overview: two lists side by side next to the side menu leave each little
+   room, so a row keeps its title and the event count (the issues page shows
+   the rest). Only the project overview, which marks its grid. */
+.kk-overview .list-row .sparkline,
+.kk-overview .list-row .list-value.hide-sm {
+  display: none;
+}
+
+/* A table's first cell: the name, and under it a quiet line. */
+.td-primary > .muted {
+  display: block;
+}
+
+/* A long title in the way back (an issue's title above its event) shrinks
+   with an ellipsis instead of widening the page. */
+.page-back {
+  min-width: 0;
+  max-width: 100%;
+}
+.page-back .truncate {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The brand is orange now, like the kit's third chart series (dark: the very
+   same colour), so that series takes a colour of its own. */
+.series-3 {
+  --chart: var(--pal-indigo);
+  --status: var(--pal-indigo);
+}

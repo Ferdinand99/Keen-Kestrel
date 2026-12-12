@@ -2,9 +2,9 @@
 
 Keen Kestrel is one Rust crate (`keen-kestrel`, binary `kestrel`) on top of
 [vole-kit](https://github.com/Ferdinand99/Vigilant-Vole/blob/main/docs/vole-kit.md), the shared kit that lives in the
-Vigilant Vole repository (tag `vole-kit-v0.6.0`). The kit brings sign-in, users, API tokens (with Kestrel's
+Vigilant Vole repository (tag `vole-kit-v0.10.0`). The kit brings sign-in, users, API tokens (with Kestrel's
 `difs:write` scope), Security, General settings, the API reference, i18n, the database plumbing, request budgets,
-live updates, the notification channels' forms and the design system; Kestrel adds its own pages, API, migrations
+live updates, the notification channels' forms, the design system and the side-menu shell; Kestrel adds its own pages, API, migrations
 and strings, the
 Sentry-compatible ingest ([below](#ingest)), debug files with symbolication
 ([below](#debug-files-and-symbolication)), alerts ([below](#alerts)), release health
@@ -24,6 +24,7 @@ src/
                       # tabs (General), the webhook's words, locales, static files
   config.rs           # flags and KK_* environment variables
   server.rs           # listener and graceful shutdown
+  shell.rs            # /static/style.css and /static/shell.css: the kit's files plus Kestrel's brand colour and page styles
   project.rs          # project and key rules (names, slugs, origins, rate limits)
   db/                 # migration set, projects and project_keys, issues (the writer's upsert),
                       # triage (the issue pages' reads, lifecycle actions, retention deletes)
@@ -39,7 +40,7 @@ src/
   issues/             # issue pages: list (search.rs: the search syntax), issue, event (view.rs: the
                       # payload as the pages show it), actions, the live list (live.rs, SSE)
   alerts/             # rules, evaluation and delivery (mod.rs), message wording (message.rs), the Alerts tab
-                      # (pages.rs), Settings → Notifications (channels.rs)
+                      # (pages.rs), Manage → Notifications (channels.rs)
   releases/           # the releases pages (mod.rs), release-health rollup (health.rs), sentry-cli's release
                       # commands (cli.rs)
   analytics/          # web analytics: k.js and its handler (kjs.rs), what a pageview keeps (clean.rs, ua.rs),
@@ -50,8 +51,9 @@ src/
   api.rs, api/        # REST API v1 and its route table (API reference); issues and events, releases, alert rules,
                       # web and app analytics
   mcp.rs              # MCP tools
-templates/            # Kestrel's pages (extend kit/layout.html)
-static/               # favicon, home-screen icons, web manifest, the Web and App tabs' few own styles
+templates/            # Kestrel's pages (extend kit/layout.html); partials/kk.html has the page title with its picture
+static/               # favicon, home-screen icons, web manifest, kestrel-brand.css (the amber) and kestrel.css (page
+                      # layout), added to the kit's sheets by shell.rs; the Web and App tabs' few own styles
 migrations/           # Kestrel's migrations (after the kit's core set); store/ has store.sqlite's own
 locales/              # Kestrel's strings, 26 languages; glossaries in locales/glossary/
 tests/                # in-process app tests, translation coverage, ingest, grouping, issue pages, debug files,
@@ -85,7 +87,7 @@ runs. The in-process tests need no variable: they build with vole-kit's `test-su
 | `--data-dir` | `KK_DATA_DIR` | `./data` | `kestrel.sqlite`, `store.sqlite`, `session.key`, `backups/`, `difs/` (debug files) |
 | `--host` | `KK_HOST` | `0.0.0.0` | listen address |
 | `--port` | `KK_PORT` | `3002` | listen port |
-| `--public-url` | `KK_PUBLIC_URL` | (none) | the address in DSNs and API examples, e.g. `https://kestrel.example.com`; stored as the public URL at every start (Settings → General otherwise); without either, each request's own address is used |
+| `--public-url` | `KK_PUBLIC_URL` | (none) | the address in DSNs and API examples, e.g. `https://kestrel.example.com`; stored as the public URL at every start (Manage → General otherwise); without either, each request's own address is used |
 | `--ingest-port` | `KK_INGEST_PORT` | (none) | a second port that serves only ingest and `/healthz`, so the admin interface can stay on a LAN or VPN; ingest stays on the main port too |
 | `--ingest-ip-rate-limit` | `KK_INGEST_IP_RATE_LIMIT` | `6000` | ingest items per minute from one IP address (an envelope counts for each item, an IPv6 address for its /64), counted in memory only; `0` turns the limit off |
 | `--max-store-mb` | `KK_MAX_STORE_MB` | `0` | size in MB that `store.sqlite` may reach before ingest stops keeping payloads, attachments, feedback and raw analytics (errors are still counted; web events and app signals get 429); `0`: no limit. Ingest does the same when the data volume has less than 1 GiB free |
@@ -95,7 +97,7 @@ runs. The in-process tests need no variable: they build with vole-kit's `test-su
 | | `KK_SETUP_OPEN` | off | `1`: `/setup` needs no token (scripted installs, tests of a running instance) |
 | | `RUST_LOG` | `info` | log filter |
 
-The public URL is the kit's `base_url` setting, which admins set on Settings → General (the kit's page: site name,
+The public URL is the kit's `base_url` setting, which admins set on Manage → General (the kit's page: site name,
 public URL, time zone, language). `KK_PUBLIC_URL`, when set, is stored there at every start and so wins over the
 page; when it is unset, the saved value stays. The kit's same-origin checks, the API reference and the MCP origin
 check use the same address as the DSNs. The site language chosen there is also the language of notification
@@ -423,7 +425,7 @@ then send the sentry-cocoa fixtures with the project's key and open the issues.
 
 docs/design.md §4.7. `src/alerts/`, tables in `migrations/0005_alerts_releases.sql`.
 
-**Channels** (Settings → Notifications, `/settings/notifications`, admins only: a channel makes the server send
+**Channels** (Manage → Notifications, `/settings/notifications`, admins only: a channel makes the server send
 requests to an address of the admin's choosing; editors choose among the channels for their rules) are the instance's, with
 vole-kit's ~40 providers: the provider picker, the provider's form rendered from its schema, secrets never shown
 again (an empty secret keeps the stored one; changing a destination asks for its secrets again), "Send test",

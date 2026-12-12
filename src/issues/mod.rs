@@ -99,7 +99,7 @@ pub fn level_key(level: &str) -> &'static str {
 #[derive(Debug, Clone)]
 pub struct Badge {
     pub label: &'static str,
-    /// `badge-brand`, `status-warning` …
+    /// `status-info`, `status-warning` …
     pub class: &'static str,
     pub tip: &'static str,
 }
@@ -128,7 +128,7 @@ pub fn badges(issue: &IssueRow, now: &str) -> Vec<Badge> {
             if issue.substatus == "new" && issue.first_seen.as_str() >= week_ago.as_str() {
                 out.push(Badge {
                     label: i18n::t("issue_status.new"),
-                    class: "badge-brand",
+                    class: "status-info",
                     tip: i18n::t("issue_status.new_tip"),
                 });
             } else if issue.substatus == "regressed" {

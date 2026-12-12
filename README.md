@@ -56,7 +56,7 @@ Then open `http://<host>:3002/setup` to create the first admin, create a project
 first admin exists, `/setup` asks for a setup token: set `KK_SETUP_TOKEN`, or read the one Kestrel makes up and
 logs at the first start (`docker compose logs keen-kestrel`, a line with `/setup?token=…`). Scripted installs
 that don't want the token set `KK_SETUP_OPEN=1`.
-Set the address your apps use under **Settings → General** (public URL), or as `KK_PUBLIC_URL` in
+Set the address your apps use under **Manage → General** (public URL), or as `KK_PUBLIC_URL` in
 `docker-compose.yml`, which is stored there at every start: it goes into the DSNs and alert links. Put Kestrel
 behind HTTPS with `KK_TRUST_PROXY=1` when it's reachable from the internet. Images
 are on GHCR for amd64 and arm64: `ghcr.io/ferdinand99/keen-kestrel:<version>` or `:latest`.
@@ -78,7 +78,7 @@ and the source or tag Keep, ClickSend and Opsgenie receive: update a rule that m
 The Hedgerow app on your iPhone can show Kestrel's alerts as push notifications, with no account and no other
 service to run.
 
-1. Under **Settings → Notifications**, add a channel of the kind **Hedgerow app**. It has no settings. Choose it in
+1. Under **Manage → Notifications**, add a channel of the kind **Hedgerow app**. It has no settings. Choose it in
    the alert rules of your projects like any other channel. Only one Hedgerow app channel can be active at a time.
 2. In the Hedgerow app, open the connection to your server and turn on **Varsler** (notifications). The app
    registers itself with your server, and nothing is pushed to it before that.

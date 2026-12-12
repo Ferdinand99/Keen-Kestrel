@@ -4,10 +4,10 @@
 //! words and what the shared layouts show.
 
 use rust_embed::Embed;
-use vole_kit::config::{ExtraScope, KitConfig};
+use vole_kit::config::{ExtraScope, KitConfig, KitFeatures};
 use vole_kit::http::assets::StaticFile;
 use vole_kit::notify::webhook::Wording;
-use vole_kit::page::{NavItem, SettingsTab, Ui};
+use vole_kit::page::{NavItem, SettingsTab, Shell, Sidebar, SidebarItem, SidebarSection, Ui};
 use vole_kit::settings::GeneralSettings;
 
 /// The product's version (`CARGO_PKG_VERSION`), reported by the OpenAPI
@@ -27,8 +27,9 @@ pub const DB_FILE: &str = "kestrel.sqlite";
 /// files and manage releases with sentry-cli (docs/design.md §4.8).
 pub const DIFS_WRITE: &str = "difs:write";
 
-/// Kestrel's own static files: icons and the web app manifest. The design
-/// system (stylesheet, scripts, icon sprite, fonts) is the kit's.
+/// Kestrel's own static files: icons, the web app manifest and the additions
+/// to the kit's stylesheets ([`crate::shell`]). The design system
+/// (stylesheet, scripts, icon sprite, fonts) is the kit's.
 #[derive(Embed)]
 #[folder = "static/"]
 struct StaticAssets;
@@ -117,22 +118,9 @@ pub static KIT: KitConfig = KitConfig {
         favicon: "/static/favicon.svg",
         apple_touch_icon: "/static/apple-touch-icon.png",
         manifest: "/static/site.webmanifest",
-        nav: &[
-            NavItem {
-                id: "projects",
-                href: "/projects",
-                label: "projects.title",
-                short_label: "projects.title",
-                icon: "box",
-            },
-            NavItem {
-                id: "settings",
-                href: "/settings",
-                label: "nav.settings",
-                short_label: "nav.settings",
-                icon: "gear",
-            },
-        ],
+        // The top bar's list (the kit's default frame); Kestrel uses the side
+        // menu ([`SIDEBAR`]), which lists the same pages in sections.
+        nav: &[PROJECTS, SETTINGS],
         settings_tabs: &[
             SettingsTab::GENERAL,
             SettingsTab::USERS,
@@ -143,7 +131,7 @@ pub static KIT: KitConfig = KitConfig {
         home_url: "https://hedgerow.tools/Keen-Kestrel/",
     },
     // Set on the General page; `KK_PUBLIC_URL` stores it at start-up.
-    public_url_setting: Some("Settings → General"),
+    public_url_setting: Some("Manage → General"),
     webhook: Wording {
         subject: "issue",
         duration: "duration",
@@ -161,7 +149,62 @@ pub static KIT: KitConfig = KitConfig {
     general: Some(&GeneralSettings::CORE_ONLY),
     // The signed-in footer links the running version to its release notes.
     releases_url: Some("https://github.com/Ferdinand99/Keen-Kestrel/releases/tag/v{version}"),
-    features: &vole_kit::config::KitFeatures::DEFAULT,
+    features: &KitFeatures {
+        shell: Shell::Sidebar(&SIDEBAR),
+        ..KitFeatures::DEFAULT
+    },
+};
+
+/// The projects (`/projects`) and everything under them: issues, releases,
+/// Web, App, alerts and debug files.
+pub const PROJECTS: NavItem = NavItem {
+    id: "projects",
+    href: "/projects",
+    label: "projects.title",
+    short_label: "projects.title",
+    icon: "box",
+};
+/// The settings (`/settings`), in the top bar only: the side menu lists the
+/// settings pages themselves.
+pub const SETTINGS: NavItem = NavItem {
+    id: "settings",
+    href: "/settings",
+    label: "nav.settings",
+    short_label: "nav.settings",
+    icon: "gear",
+};
+
+/// The side menu, in the layout of the Hedgerow web vault: the projects, the
+/// person's own settings, and what the instance's administrators manage.
+///
+/// An entry for administrators must be a settings tab with
+/// [`TabAccess::Admins`](vole_kit::page::TabAccess::Admins): the kit shows a
+/// plain navigation entry to everybody and hides a tab from a user who may not
+/// see it. The menu hides; each page still checks the role itself.
+pub static SIDEBAR: Sidebar = Sidebar {
+    switcher: None,
+    sections: &[
+        SidebarSection {
+            heading: None,
+            items: &[SidebarItem::Nav(&PROJECTS)],
+        },
+        SidebarSection {
+            heading: Some("nav.settings"),
+            items: &[
+                SidebarItem::Tab(&SettingsTab::SECURITY),
+                SidebarItem::Tab(&SettingsTab::TOKENS),
+            ],
+        },
+        SidebarSection {
+            heading: Some("shell.manage"),
+            items: &[
+                SidebarItem::Tab(&crate::alerts::channels::TAB),
+                SidebarItem::Tab(&SettingsTab::USERS),
+                SidebarItem::Tab(&SettingsTab::GENERAL),
+            ],
+        },
+    ],
+    home: "/projects",
 };
 
 /// Every exempt path is a prefix above.

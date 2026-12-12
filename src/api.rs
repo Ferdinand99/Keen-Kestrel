@@ -626,10 +626,10 @@ fn markdown_middle(out: &mut String) {
          - A release `bundle@version+build` matches the app's bundle id, version and build, so the releases show their \
          share of the app's users (`adoption_users_7d`).\n\n\
          ## Alerts\n\n\
-         - Alert rules belong to a project and send to the instance's notification channels (Settings → Notifications: Slack, Discord, \
+         - Alert rules belong to a project and send to the instance's notification channels (Manage → Notifications: Slack, Discord, \
          Teams, Telegram, ntfy, email, webhooks, PagerDuty and about 30 more).\n\
          - Rules are evaluated after events are written and messages are sent by a task of their own, retried after 1, 5 and 15 minutes; \
-         `GET …/alerts` shows each result. Messages link to the issue when the instance's public URL is set (Settings → General, or `KK_PUBLIC_URL`).\n\n",
+         `GET …/alerts` shows each result. Messages link to the issue when the instance's public URL is set (Manage → General, or `KK_PUBLIC_URL`).\n\n",
     );
 }
 

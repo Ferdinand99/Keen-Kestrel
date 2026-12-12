@@ -1,0 +1,32 @@
+/* Keen Kestrel's brand colour on every page, the kit's included: added after
+   vole-kit's style.css and shell.css (see src/shell.rs). The kestrel's amber
+   (#ff9f0a, the colour of the logo) is 1.9:1 on white, too light for links,
+   text and a tint's text, so the light theme uses a deep amber (#9e5100) and
+   the dark theme the logo's own colour. Contrast (WCAG 2.x), light: --brand
+   on the page 5.3:1, on a card 5.8:1, on its own 12 % tint 4.9:1 over the
+   page and 5.3:1 over a card; --brand-text (the current menu entry, tab and
+   chip) 5.3:1 or more; the white tick on --brand 5.8:1. Dark: --brand on the
+   page 9.6:1, on a card 8.8:1, on its 16 % tint 6.6:1 or more; --brand-text
+   7.6:1 or more; the dark tick on --brand 9.6:1. Text on a fill of the brand
+   colour is --on-inverse. */
+:root {
+  --brand: light-dark(#9e5100, #ff9f0a);
+  --brand-fill: light-dark(rgba(255, 159, 10, 0.12), rgba(255, 159, 10, 0.16));
+  --brand-ring: light-dark(rgba(158, 81, 0, 0.26), rgba(255, 159, 10, 0.36));
+  --brand-text: light-dark(#8f5200, #ffb340);
+}
+
+/* The kit's ticked box and chosen radio carry a white mark: right on the deep
+   amber of the light theme, too faint on the bright amber of the dark one,
+   where the mark is the page's dark colour instead. */
+input[type="radio"]:checked {
+  background: radial-gradient(circle, var(--on-inverse) 0 3.5px, var(--brand) 4px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) input[type="checkbox"]:not(.switch-input):checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"] input[type="checkbox"]:not(.switch-input):checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}

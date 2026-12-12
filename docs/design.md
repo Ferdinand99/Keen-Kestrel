@@ -170,7 +170,7 @@ removed once they have not been seen for 90 days.
 Per-project rules: new issue, regression, spike (events in one hour above
 `max(threshold, k × 7-day hourly baseline)`), first crash in a new release. Per-issue cooldown and a
 digest mode. Delivery through the vole-kit notification providers (the same ~40 as Vigilant Vole). Channels
-are the instance's (Settings → Notifications), each with its message language; rules are evaluated after the writer
+are the instance's (Manage → Notifications), each with its message language; rules are evaluated after the writer
 commits and messages are sent by a task of their own, with retries and a per-project history. Anyone with a DSN can
 make new issues, so a new-issue or regression rule sends at most 10 alerts per 10 minutes; the ones held back
 come as one "and N more" alert when the window is over, and a held-back alert doesn't start the issue's cooldown.

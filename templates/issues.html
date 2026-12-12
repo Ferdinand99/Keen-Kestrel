@@ -5,6 +5,7 @@
 {% include "partials/project_head.html" %}
 
 {%- if data.any %}
+<div class="kk-bar stack-sm">
 <form id="issue-filters" class="stack-sm" method="get" action="{{ data.base }}" role="search" aria-label="{{ tr("issues.filter_aria") }}"
   hx-get="{{ data.base }}" hx-target="#issue-results" hx-swap="innerHTML" hx-trigger="change, submit" data-no-progress>
   {%- if data.select %}<input type="hidden" name="select" value="1">{% endif %}
@@ -70,6 +71,7 @@
   <div class="toolbar"><a class="btn btn-secondary btn-sm" href="{{ data.select_href() }}">{{ m::icon("check-circle") }}<span>{{ tr("issues.select") }}</span></a></div>
   {%- endif %}
   {%- endif %}
+</div>
 </div>
 
 {%- if data.select %}

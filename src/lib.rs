@@ -31,6 +31,7 @@ pub mod project;
 pub mod releases;
 pub mod retention;
 pub mod server;
+pub mod shell;
 pub mod store;
 pub mod writer;
 
@@ -157,6 +158,7 @@ pub fn router(app: Kestrel) -> Router {
     let public = Router::new()
         .route("/healthz", get(vole_kit::http::healthz))
         .route("/static/{*path}", get(vole_kit::http::assets::static_asset))
+        .merge(shell::routes())
         .merge(mcp)
         .merge(app.ingest.router())
         .merge(kit_pages::public_router());
