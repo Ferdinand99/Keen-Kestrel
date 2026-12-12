@@ -877,3 +877,6 @@ back = "Zurück zu den Projekten"
 [general]
 sub = "Wie diese Instanz heißt, wo sie erreichbar ist und in welcher Zeitzone sie Zeiten zeigt."
 base_url_help = "Unter dieser Adresse erreichen SDKs und Menschen diese Instanz: Sie steht in DSNs und in Links in Alarmen. Ist KK_PUBLIC_URL auf dem Server gesetzt, ersetzt es diesen Wert bei jedem Start."
+
+[shell]
+manage = "Verwaltung"

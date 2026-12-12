@@ -877,3 +877,6 @@ back = "Tilbage til projekter"
 [general]
 sub = "Hvad instansen hedder, hvor den kan nås, og hvilken tidszone den viser tider i."
 base_url_help = "Adressen, som SDK’er og personer når instansen på: bruges i DSN’er og i links i alarmer. Er KK_PUBLIC_URL sat på serveren, erstatter den værdien ved hver start."
+
+[shell]
+manage = "Administrer"

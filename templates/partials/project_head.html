@@ -1,10 +1,13 @@
 {#- Project page header with the Overview / Issues / Releases / Web / App / Alerts / Debug files / Settings tabs. Expects `project: ProjectView`, `tab` and `m`. -#}
-<header class="page-head">
+<header class="page-head kk-head">
   <a class="page-back" href="/projects">{{ m::icon("chevron-left") }}{{ tr("projects.title") }}</a>
   <div class="page-head-row">
-    <div class="page-head-text">
-      <h1 class="page-title">{{ project.name }}</h1>
-      <p class="page-sub">{{ project.platform }} · <span class="mono">{{ project.slug }}</span></p>
+    <div class="kk-project">
+      <span class="kk-tile" aria-hidden="true">{{ m::icon(project.icon) }}</span>
+      <div class="page-head-text">
+        <h1 class="page-title">{{ project.name }}</h1>
+        <p class="page-sub">{{ project.platform }} · <span class="mono">{{ project.slug }}</span></p>
+      </div>
     </div>
   </div>
 </header>

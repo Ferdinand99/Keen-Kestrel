@@ -1,8 +1,9 @@
 {% extends "kit/layout.html" %}
 {% import "kit/macros.html" as m %}
+{% import "partials/kk.html" as kk %}
 
 {% block content %}
-{% call m::page_header(tr("groups.title"), tr("groups.sub"), "/projects", tr("projects.title")) %}
+{% call kk::head("dashboard", tr("groups.title"), tr("groups.sub"), "/projects", tr("projects.title")) %}
   {%- if ctx.can_edit() && !groups.is_empty() %}
   <button type="button" class="btn btn-primary" data-sheet-open="#new-group" commandfor="new-group" command="show-modal">{{ m::icon("plus") }}<span>{{ tr("groups.new") }}</span></button>
   {%- endif %}

@@ -877,3 +877,6 @@ back = "Projelere dön"
 [general]
 sub = "Bu örneğin adı, hangi adresten erişildiği ve saatleri hangi saat diliminde gösterdiği."
 base_url_help = "SDK’ların ve kişilerin bu örneğe ulaştığı adres: DSN’lerde ve uyarılardaki bağlantılarda kullanılır. Sunucuda KK_PUBLIC_URL ayarlıysa her başlatmada bu değerin yerini alır."
+
+[shell]
+manage = "Yönet"

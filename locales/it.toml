@@ -903,3 +903,6 @@ back = "Torna ai progetti"
 [general]
 sub = "Come si chiama questa istanza, dove la si raggiunge e con quale fuso orario mostra gli orari."
 base_url_help = "L’indirizzo da cui SDK e persone raggiungono questa istanza: si usa nei DSN e nei link degli avvisi. Se sul server è impostato KK_PUBLIC_URL, sostituisce questo valore a ogni avvio."
+
+[shell]
+manage = "Gestione"

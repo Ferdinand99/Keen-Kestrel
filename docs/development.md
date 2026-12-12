@@ -2,9 +2,9 @@
 
 Keen Kestrel is one Rust crate (`keen-kestrel`, binary `kestrel`) on top of
 [vole-kit](https://github.com/Ferdinand99/Vigilant-Vole/blob/main/docs/vole-kit.md), the shared kit that lives in the
-Vigilant Vole repository (tag `vole-kit-v0.6.0`). The kit brings sign-in, users, API tokens (with Kestrel's
+Vigilant Vole repository (tag `vole-kit-v0.10.0`). The kit brings sign-in, users, API tokens (with Kestrel's
 `difs:write` scope), Security, General settings, the API reference, i18n, the database plumbing, request budgets,
-live updates, the notification channels' forms and the design system; Kestrel adds its own pages, API, migrations
+live updates, the notification channels' forms, the design system and the side-menu shell; Kestrel adds its own pages, API, migrations
 and strings, the
 Sentry-compatible ingest ([below](#ingest)), debug files with symbolication
 ([below](#debug-files-and-symbolication)), alerts ([below](#alerts)), release health
@@ -24,6 +24,7 @@ src/
                       # tabs (General), the webhook's words, locales, static files
   config.rs           # flags and KK_* environment variables
   server.rs           # listener and graceful shutdown
+  shell.rs            # /static/style.css and /static/shell.css: the kit's files plus Kestrel's brand colour and page styles
   project.rs          # project and key rules (names, slugs, origins, rate limits)
   db/                 # migration set, projects and project_keys, issues (the writer's upsert),
                       # triage (the issue pages' reads, lifecycle actions, retention deletes)
@@ -50,8 +51,9 @@ src/
   api.rs, api/        # REST API v1 and its route table (API reference); issues and events, releases, alert rules,
                       # web and app analytics
   mcp.rs              # MCP tools
-templates/            # Kestrel's pages (extend kit/layout.html)
-static/               # favicon, home-screen icons, web manifest, the Web and App tabs' few own styles
+templates/            # Kestrel's pages (extend kit/layout.html); partials/kk.html has the page title with its picture
+static/               # favicon, home-screen icons, web manifest, kestrel-brand.css (the amber) and kestrel.css (page
+                      # layout), added to the kit's sheets by shell.rs; the Web and App tabs' few own styles
 migrations/           # Kestrel's migrations (after the kit's core set); store/ has store.sqlite's own
 locales/              # Kestrel's strings, 26 languages; glossaries in locales/glossary/
 tests/                # in-process app tests, translation coverage, ingest, grouping, issue pages, debug files,

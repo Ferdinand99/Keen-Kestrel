@@ -877,3 +877,6 @@ back = "Terug naar projecten"
 [general]
 sub = "Hoe deze instantie heet, waar ze bereikbaar is en in welke tijdzone ze tijden toont."
 base_url_help = "Het adres waarop SDK’s en mensen deze instantie bereiken: het staat in DSN’s en in links in meldingen. Als KK_PUBLIC_URL op de server is ingesteld, vervangt die deze waarde bij elke start."
+
+[shell]
+manage = "Beheer"

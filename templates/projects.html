@@ -1,8 +1,9 @@
 {% extends "kit/layout.html" %}
 {% import "kit/macros.html" as m %}
+{% import "partials/kk.html" as kk %}
 
 {% block content %}
-{% call m::page_header(tr("projects.title"), tr("projects.sub")) %}
+{% call kk::head("box", tr("projects.title"), tr("projects.sub")) %}
   {%- if ctx.can_edit() && !self.is_empty() %}
   {{ m::link_button("/projects/groups", tr("groups.manage"), "secondary", "dashboard") }}
   {{ m::link_button("/projects/new", tr("projects.new"), "primary", "plus") }}

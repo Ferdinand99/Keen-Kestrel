@@ -70,6 +70,8 @@ pub struct ProjectView {
     pub name: String,
     pub slug: String,
     pub platform: &'static str,
+    /// The platform's icon (design system sprite).
+    pub icon: &'static str,
     pub created_at: String,
 }
 
@@ -80,6 +82,7 @@ impl From<&Project> for ProjectView {
             name: p.name.clone(),
             slug: p.slug.clone(),
             platform: p.platform.label(),
+            icon: p.platform.icon(),
             created_at: p.created_at.clone(),
         }
     }

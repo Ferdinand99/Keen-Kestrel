@@ -903,3 +903,6 @@ back = "Retour aux projets"
 [general]
 sub = "Le nom de cette instance, l’adresse où la joindre et le fuseau horaire de ses heures."
 base_url_help = "L’adresse à laquelle les SDK et les personnes joignent cette instance : elle sert dans les DSN et dans les liens des alertes. Si KK_PUBLIC_URL est défini sur le serveur, il remplace cette valeur à chaque démarrage."
+
+[shell]
+manage = "Gestion"

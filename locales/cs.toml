@@ -929,3 +929,6 @@ back = "Zpět na projekty"
 [general]
 sub = "Jak se tato instance jmenuje, kde je dostupná a v jakém časovém pásmu ukazuje čas."
 base_url_help = "Adresa, na které tuto instanci najdou SDK i lidé: používá se v DSN a v odkazech v upozorněních. Je-li na serveru nastavena proměnná KK_PUBLIC_URL, při každém spuštění tuto hodnotu nahradí."
+
+[shell]
+manage = "Správa"

@@ -851,3 +851,6 @@ back = "返回專案"
 [general]
 sub = "此站台的名稱、存取位址，以及顯示時間所用的時區。"
 base_url_help = "SDK 與使用者存取此站台的位址，用於 DSN 和警報中的連結。若伺服器設定了 KK_PUBLIC_URL，每次啟動時都會以它取代此值。"
+
+[shell]
+manage = "管理"

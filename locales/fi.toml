@@ -877,3 +877,6 @@ back = "Takaisin projekteihin"
 [general]
 sub = "Instanssin nimi, osoite, josta se tavoitetaan, ja aikavyöhyke, jossa se näyttää ajat."
 base_url_help = "Osoite, josta SDK:t ja ihmiset tavoittavat tämän instanssin: sitä käytetään DSN:issä ja hälytysten linkeissä. Jos palvelimelle on asetettu KK_PUBLIC_URL, se korvaa tämän arvon joka käynnistyksessä."
+
+[shell]
+manage = "Hallinta"

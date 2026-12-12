@@ -879,3 +879,6 @@ back = "Back to projects"
 [general]
 sub = "How this instance names itself, where it is reached and how it tells time."
 base_url_help = "Where SDKs and people reach this instance: used in DSNs and in links in alerts. If KK_PUBLIC_URL is set on the server, it replaces this at every start."
+
+[shell]
+manage = "Manage"

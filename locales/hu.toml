@@ -877,3 +877,6 @@ back = "Vissza a projektekhez"
 [general]
 sub = "A példány neve, az elérési címe és az időzóna, amelyben az időpontokat mutatja."
 base_url_help = "Ezen a címen érik el a példányt az SDK-k és az emberek: a DSN-ekben és a riasztások hivatkozásaiban szerepel. Ha a szerveren be van állítva a KK_PUBLIC_URL, minden indításkor felülírja ezt az értéket."
+
+[shell]
+manage = "Kezelés"

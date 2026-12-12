@@ -851,3 +851,6 @@ back = "返回项目"
 [general]
 sub = "此实例的名称、访问地址，以及显示时间所用的时区。"
 base_url_help = "SDK 和用户访问此实例的地址，用于 DSN 和告警中的链接。如果服务器上设置了 KK_PUBLIC_URL，每次启动时都会用它替换此值。"
+
+[shell]
+manage = "管理"

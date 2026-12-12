@@ -929,3 +929,6 @@ back = "Wróć do projektów"
 [general]
 sub = "Jak nazywa się ta instancja, pod jakim adresem jest dostępna i w jakiej strefie czasowej pokazuje godziny."
 base_url_help = "Adres, pod którym SDK i ludzie docierają do tej instancji: trafia do DSN i do linków w alertach. Jeśli na serwerze ustawiono KK_PUBLIC_URL, zastępuje on tę wartość przy każdym uruchomieniu."
+
+[shell]
+manage = "Zarządzanie"

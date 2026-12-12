@@ -903,3 +903,6 @@ back = "Volver a proyectos"
 [general]
 sub = "Cómo se llama esta instancia, dónde se accede a ella y en qué zona horaria muestra las horas."
 base_url_help = "La dirección en la que los SDK y las personas acceden a esta instancia: se usa en los DSN y en los enlaces de las alertas. Si KK_PUBLIC_URL está definida en el servidor, sustituye este valor en cada arranque."
+
+[shell]
+manage = "Administración"
