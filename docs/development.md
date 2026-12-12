@@ -51,7 +51,7 @@ src/
   api.rs, api/        # REST API v1 and its route table (API reference); issues and events, releases, alert rules,
                       # web and app analytics
   mcp.rs              # MCP tools
-templates/            # Kestrel's pages (extend kit/layout.html); partials/kk.html has the page title with its picture
+templates/            # Kestrel's pages (extend kit/layout.html; page titles use the kit's page_header with an icon)
 static/               # favicon, home-screen icons, web manifest, kestrel-brand.css (the amber) and kestrel.css (page
                       # layout), added to the kit's sheets by shell.rs; the Web and App tabs' few own styles
 migrations/           # Kestrel's migrations (after the kit's core set); store/ has store.sqlite's own
