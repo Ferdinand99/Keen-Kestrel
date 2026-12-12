@@ -123,8 +123,8 @@ mod tests {
             "https://0123456789abcdef0123456789abcdef@kestrel.example.com/7"
         );
         assert_eq!(
-            dsn("http://10.0.3.26:3002/", key, 12),
-            "http://0123456789abcdef0123456789abcdef@10.0.3.26:3002/12"
+            dsn("http://192.168.1.20:3002/", key, 12),
+            "http://0123456789abcdef0123456789abcdef@192.168.1.20:3002/12"
         );
         assert_eq!(
             dsn("https://example.com/kestrel", key, 1),
@@ -136,8 +136,8 @@ mod tests {
     fn the_public_url_wins_over_the_request() {
         crate::product::install();
         let mut headers = HeaderMap::new();
-        headers.insert(header::HOST, HeaderValue::from_static("10.0.3.26:3002"));
-        assert_eq!(public_base(None, &headers), "http://10.0.3.26:3002");
+        headers.insert(header::HOST, HeaderValue::from_static("192.168.1.20:3002"));
+        assert_eq!(public_base(None, &headers), "http://192.168.1.20:3002");
         assert_eq!(
             public_base(Some("https://errors.example.com/".into()), &headers),
             "https://errors.example.com"
