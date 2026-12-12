@@ -200,7 +200,11 @@ pub fn day_number(ts: i64) -> i64 {
 /// `YYYY-MM-DD` of a day number.
 pub fn day_string(day: i64) -> String {
     jiff::Timestamp::from_second(day * 86_400)
-        .map(|t| t.to_zoned(jiff::tz::TimeZone::UTC).date().to_string())
+        .map(|t| {
+            t.to_zoned_datetime(jiff::tz::TimeZone::UTC)
+                .date()
+                .to_string()
+        })
         .unwrap_or_default()
 }
 
@@ -208,7 +212,7 @@ pub fn day_string(day: i64) -> String {
 pub fn hour_string(ts: i64) -> String {
     jiff::Timestamp::from_second(ts.div_euclid(3600) * 3600)
         .map(|t| {
-            t.to_zoned(jiff::tz::TimeZone::UTC)
+            t.to_zoned_datetime(jiff::tz::TimeZone::UTC)
                 .strftime("%Y-%m-%d %H:00:00")
                 .to_string()
         })
@@ -217,7 +221,7 @@ pub fn hour_string(ts: i64) -> String {
 
 /// The day number of a `YYYY-MM-DD` date.
 pub fn day_of(date: jiff::civil::Date) -> i64 {
-    date.to_zoned(jiff::tz::TimeZone::UTC)
+    date.to_zoned_datetime(jiff::tz::TimeZone::UTC)
         .map(|z| day_number(z.timestamp().as_second()))
         .unwrap_or_default()
 }

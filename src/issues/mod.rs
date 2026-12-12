@@ -942,7 +942,7 @@ pub struct IssueView {
 fn fmt_utc(time: &str) -> String {
     let parsed = jiff::civil::DateTime::strptime("%Y-%m-%d %H:%M:%S", time)
         .ok()
-        .and_then(|dt| dt.to_zoned(jiff::tz::TimeZone::UTC).ok());
+        .and_then(|dt| dt.to_zoned_datetime(jiff::tz::TimeZone::UTC).ok());
     match parsed {
         Some(z) => format!("{} UTC", i18n::fmt_datetime(&z)),
         None => time.to_string(),

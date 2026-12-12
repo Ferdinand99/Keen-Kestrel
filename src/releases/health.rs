@@ -94,7 +94,7 @@ pub fn bucket(started: Option<&str>, received_at: &str) -> String {
     let earliest = received.yesterday().unwrap_or(received);
     let day = started
         .and_then(|s| s.parse::<jiff::Timestamp>().ok())
-        .map(|t| t.to_zoned(jiff::tz::TimeZone::UTC).date())
+        .map(|t| t.to_zoned_datetime(jiff::tz::TimeZone::UTC).date())
         .unwrap_or(received);
     day.clamp(earliest, received).to_string()
 }
