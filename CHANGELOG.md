@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.11.0](https://github.com/Ferdinand99/Keen-Kestrel/compare/v0.10.0...v0.11.0) (2026-12-12)
+
+
+### Features
+
+* **ui:** the Hedgerow side menu and Ferret-style pages ([#75](https://github.com/Ferdinand99/Keen-Kestrel/issues/75)) ([76c06c8](https://github.com/Ferdinand99/Keen-Kestrel/commit/76c06c829ec21a798410c1afad054b1decd13263))
+
+
+### Bug Fixes
+
+* **deps:** bump vole-kit to 0.8.2, rusqlite to 0.41 ([#68](https://github.com/Ferdinand99/Keen-Kestrel/issues/68)) ([71b4e0e](https://github.com/Ferdinand99/Keen-Kestrel/commit/71b4e0e1c814b18f0b926fb2c3d00ce176451d62))
+* **deps:** move to vole-kit 0.11 and jiff 1 ([#78](https://github.com/Ferdinand99/Keen-Kestrel/issues/78)) ([a0d5e13](https://github.com/Ferdinand99/Keen-Kestrel/commit/a0d5e135d7657e9a7ae49b732c039fe1faa52fe4))
+* **deps:** update lettre, url, cookie, serde_json and zstd for the RustSec advisories ([#76](https://github.com/Ferdinand99/Keen-Kestrel/issues/76)) ([b0da4e6](https://github.com/Ferdinand99/Keen-Kestrel/commit/b0da4e6549909aae25267856bb9d2aff49b971c3))
+
 ## [0.10.0](https://github.com/Ferdinand99/Keen-Kestrel/compare/v0.9.3...v0.10.0) (2026-11-07)
 
 
