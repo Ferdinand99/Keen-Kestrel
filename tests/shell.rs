@@ -138,7 +138,7 @@ async fn pages_have_titles_with_pictures() {
     ] {
         let page = admin.get(path).await;
         assert_eq!(page.status, StatusCode::OK, "{path}");
-        assert!(page.body.contains("kk-title"), "{path}");
+        assert!(page.body.contains("page-title-icon"), "{path}");
         assert!(
             page.body.contains(&format!("/static/icons.svg{icon}")),
             "{path}"
@@ -161,13 +161,13 @@ async fn stylesheets_carry_the_kestrels_amber() {
     // The kit's sheet first, then the brand tokens and Kestrel's page parts.
     assert!(style.body.contains("--brand: light-dark(#6656e8"));
     assert!(style.body.contains("--brand: light-dark(#9e5100, #ff9f0a)"));
-    assert!(style.body.contains(".kk-title"));
+    assert!(style.body.contains(".kk-project"));
     // The third chart series is not the brand's own orange.
     assert!(style.body.contains("--chart: var(--pal-indigo)"));
     let shell = get("/static/shell.css").await;
     assert_eq!(shell.status, StatusCode::OK);
     assert!(shell.body.contains("--brand-text: light-dark(#8f5200"));
-    assert!(!shell.body.contains(".kk-title"));
+    assert!(!shell.body.contains(".kk-project"));
     // A browser that has the file asks again and gets a 304.
     let etag = style.header("etag").to_string();
     let again = app

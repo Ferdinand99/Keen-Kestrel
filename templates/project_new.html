@@ -1,9 +1,8 @@
 {% extends "kit/layout.html" %}
 {% import "kit/macros.html" as m %}
-{% import "partials/kk.html" as kk %}
 
 {% block content %}
-{% call kk::head("plus", tr("projects.new"), tr("projects.new_sub"), "/projects", tr("projects.title")) %}{% endcall %}
+{% call m::page_header(tr("projects.new"), tr("projects.new_sub"), "/projects", tr("projects.title"), "plus") %}{% endcall %}
 
 <form class="form form-narrow" method="post" action="/projects" data-warn-unsaved>
   <section class="form-section" aria-labelledby="sec-project">
